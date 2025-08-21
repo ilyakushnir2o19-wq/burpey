@@ -440,3 +440,18 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+    from flask import Flask
+    import os
+
+    app = Flask(__name__)
+
+
+    @app.route('/')
+    def home():
+        return "👋 Привет от Flask-сервера на Render!"
+
+
+    if __name__ == '__main__':
+        port = int(os.environ.get('PORT', 5000))  # Render передаёт порт через переменную окружения
+        app.run(host='0.0.0.0', port=port)R
